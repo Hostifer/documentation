@@ -1,33 +1,63 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: 'API introduction'
+description: 'How to authenticate and use the Hostifer backend API'
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+Hostifer exposes a REST API for authentication, project management, deployments, and GitHub integration.
 
-## Welcome
+## Base URL
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
+Use your backend URL as the API origin.
 
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+- Local development: `http://localhost:3000`
+- Production: your deployed Hostifer backend URL
 
 ## Authentication
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+You authenticate protected routes with a Bearer token in the `Authorization` header.
 
-```json
-"security": [
-  {
-    "bearerAuth": []
-  }
-]
+```bash
+Authorization: Bearer <access_token>
 ```
+
+Get tokens from `POST /auth/login`, then refresh them with `POST /auth/refresh` when needed.
+
+<Note>
+  Most routes under Projects, Deployments, and GitHub require a valid Bearer token.
+</Note>
+
+## Request and response format
+
+You send and receive JSON for standard REST endpoints.
+
+- Content type: `application/json`
+- Error responses: NestJS exception payloads with an HTTP status code and message
+- Validation: request DTO validation is enforced for core modules
+
+## Streaming logs (SSE)
+
+The deployment logs route streams Server-Sent Events instead of a single JSON response.
+
+- Endpoint: `GET /deployments/:id/logs`
+- Content type: `text/event-stream`
+- Event payloads include `ready`, log lines, `error`, and `done`
+
+## GitHub webhook verification
+
+The GitHub webhook endpoint validates the `x-hub-signature-256` signature against the raw request body.
+
+- Endpoint: `POST /github/webhook`
+- Headers required: `x-github-event`, `x-hub-signature-256`
+
+## Environment variables in API testing
+
+The backend Postman collection uses these common variables:
+
+- `baseUrl`
+- `accessToken`
+- `refreshToken`
+- `userId`
+- `projectId`
+- `deploymentId`
+
+Use the pages in this API reference tab to see per-module endpoint behavior and examples.

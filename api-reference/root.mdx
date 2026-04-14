@@ -1,0 +1,21 @@
+---
+title: 'Root endpoint'
+description: 'Health and landing endpoint behavior'
+---
+
+## GET /
+
+Returns the backend landing page from the public folder.
+
+- Method: `GET`
+- Path: `/`
+- Auth: none
+- Response type: HTML file (`public/index.html`)
+
+### Example
+
+```bash
+curl -i http://localhost:3000/
+```
+
+Use this route for a basic server availability check in environments where HTML responses are acceptable.

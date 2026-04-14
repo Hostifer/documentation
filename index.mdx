@@ -1,97 +1,72 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Hostifer docs"
+description: "Build, deploy, and operate apps on Hostifer"
 ---
 
-## Setting up
+![Hostifer hero light](/images/hero-light.png)
 
-Get your documentation site up and running in minutes.
+## Start here
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
+Use these guides to get your first project running quickly.
+
+<Card title="Quickstart" icon="rocket" href="/quickstart" horizontal>
+  Deploy your first app and validate the full flow end to end.
 </Card>
 
-## Make it yours
+## Build and ship
 
-Design a docs site that looks great and empowers your users.
+Move from setup to production with deployment-focused docs.
 
 <Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+  <Card title="Authentication API" icon="key" href="/api-reference/auth">
+    Register users, issue tokens, and configure OAuth providers.
+  </Card>
+  <Card title="Projects API" icon="folder-tree" href="/api-reference/projects">
+    Create projects and manage runtime settings safely.
   </Card>
   <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
+    title="Deployments API"
+    icon="cloud-arrow-up"
+    href="/api-reference/deployments"
   >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+    Trigger builds, track status, and stream deployment logs.
   </Card>
   <Card
-    title="API documentation"
-    icon="terminal"
+    title="GitHub integration"
+    icon="code-branch"
+    href="/api-reference/github"
+  >
+    Connect repositories, install the app, and process webhooks.
+  </Card>
+</Columns>
+
+## Operate with confidence
+
+Use these references to troubleshoot and extend your setup.
+
+<Columns cols={2}>
+  <Card title="Development workflow" icon="laptop-code" href="/development">
+    Run backend and docs locally, then iterate quickly.
+  </Card>
+  <Card
+    title="API introduction"
+    icon="book-open"
     href="/api-reference/introduction"
   >
-    Auto-generate API documentation from OpenAPI specifications.
+    Review auth, error handling, SSE logs, and webhook rules.
+  </Card>
+  <Card
+    title="Scaffold modules"
+    icon="triangle-exclamation"
+    href="/api-reference/scaffold-overview"
+  >
+    Track provisional API contracts and unstable CRUD surfaces.
+  </Card>
+  <Card
+    title="Frontend AI tools"
+    icon="wand-magic-sparkles"
+    href="/ai-tools/cursor"
+  >
+    Use AI-guided docs workflows to ship changes faster.
   </Card>
 </Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>

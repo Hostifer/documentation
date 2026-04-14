@@ -1,11 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Hostifer Documentation",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#109D62",
+    "light": "#22C37D",
+    "dark": "#0B6B44"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -51,18 +51,35 @@
         "tab": "API reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Overview",
             "pages": [
-              "api-reference/introduction"
+              "api-reference/introduction",
+              "api-reference/root"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Core APIs",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api-reference/auth",
+              "api-reference/projects",
+              "api-reference/deployments",
+              "api-reference/github"
+            ]
+          },
+          {
+            "group": "Scaffold APIs (unstable)",
+            "pages": [
+              "api-reference/scaffold-overview",
+              "api-reference/scaffold/activity",
+              "api-reference/scaffold/admin",
+              "api-reference/scaffold/argo",
+              "api-reference/scaffold/env-vars",
+              "api-reference/scaffold/k8s",
+              "api-reference/scaffold/logs",
+              "api-reference/scaffold/loki",
+              "api-reference/scaffold/notification",
+              "api-reference/scaffold/plans",
+              "api-reference/scaffold/users"
             ]
           }
         ]
@@ -71,14 +88,14 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
+          "anchor": "Hostifer website",
+          "href": "https://hostifer.me",
           "icon": "book-open-cover"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "Backend API",
+          "href": "/api-reference/introduction",
+          "icon": "terminal"
         }
       ]
     }
@@ -90,33 +107,35 @@
   "navbar": {
     "links": [
       {
+        "label": "GitHub",
+        "href": "https://github.com/hostifer"
+      },
+      {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@hostifer.me"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "Hostifer",
+      "href": "https://hostifer.me"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/hostifer"
     }
   }
 }
